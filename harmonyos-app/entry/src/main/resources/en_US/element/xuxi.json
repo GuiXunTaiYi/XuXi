@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "app_name_store",
+      "value": "Xuxi"
+    },
+    {
+      "name": "store_widget_name",
+      "value": "Xuxi · Overview"
+    },
+    {
+      "name": "store_widget_countdown_name",
+      "value": "Xuxi · Countdown"
+    },
+    {
+      "name": "store_widget_timeline_name",
+      "value": "Xuxi · Timeline"
+    },
+    {
+      "name": "store_widget_ledger_name",
+      "value": "Xuxi · Ledger"
+    },
+    {
+      "name": "store_widget_calendar_name",
+      "value": "Xuxi · Calendar"
+    }
+  ]
+}

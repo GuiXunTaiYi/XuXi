@@ -1,0 +1,76 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "订阅账本与续费提醒"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "订阅账本与续费提醒"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "SubPulse"
+    },
+    {
+      "name": "EntryFormAbility_desc",
+      "value": "未来 30 天预计扣款与续费决策"
+    },
+    {
+      "name": "EntryFormAbility_label",
+      "value": "SubPulse 卡片"
+    },
+    {
+      "name": "reason_calendar",
+      "value": "用于将订阅续费与取消截止提醒写入专属系统日历，准时通知"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "续费总览"
+    },
+    {
+      "name": "widget_desc",
+      "value": "未来 30 天预计扣款与待决定汇总"
+    },
+    {
+      "name": "widget_countdown_name",
+      "value": "续费倒计时"
+    },
+    {
+      "name": "widget_countdown_desc",
+      "value": "突出显示最近一条待决定或续费倒计时"
+    },
+    {
+      "name": "widget_timeline_name",
+      "value": "扣款时间轴"
+    },
+    {
+      "name": "widget_timeline_desc",
+      "value": "按时间顺序展示接下来即将扣款的订阅"
+    },
+    {
+      "name": "widget_ledger_name",
+      "value": "账单明细"
+    },
+    {
+      "name": "widget_ledger_desc",
+      "value": "按订阅拆分未来 30 天支出占比"
+    },
+    {
+      "name": "widget_calendar_name",
+      "value": "扣款日历"
+    },
+    {
+      "name": "widget_calendar_desc",
+      "value": "一目了然的扣款日历点阵视图"
+    },
+    {
+      "name": "widget_quota_name",
+      "value": "套餐额度"
+    },
+    {
+      "name": "widget_quota_desc",
+      "value": "各订阅本周/本月剩余额度与重置时间"
+    }
+  ]
+}

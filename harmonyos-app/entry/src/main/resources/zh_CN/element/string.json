@@ -1,0 +1,32 @@
+{
+    "string":  [
+                   {
+                       "value":  "订阅账本与续费提醒",
+                       "name":  "module_desc"
+                   },
+                   {
+                       "value":  "订阅账本与续费提醒",
+                       "name":  "EntryAbility_desc"
+                   },
+                   {
+                       "value":  "SubPulse",
+                       "name":  "EntryAbility_label"
+                   },
+                   {
+                       "value":  "未来 30 天预计扣款与续费决策",
+                       "name":  "EntryFormAbility_desc"
+                   },
+                   {
+                       "value":  "SubPulse 订阅",
+                       "name":  "EntryFormAbility_label"
+                   },
+                   {
+                       "value":  "未来 30 天预计扣款与续费决策",
+                       "name":  "widget_desc"
+                   },
+                   {
+                       "value":  "SubPulse 订阅",
+                       "name":  "widget_display_name"
+                   }
+               ]
+}

@@ -1,0 +1,119 @@
+{
+  "forms": [
+    {
+      "name": "widget",
+      "displayName": "$string:store_widget_name",
+      "description": "$string:widget_desc",
+      "src": "./ets/widget/pages/WidgetCard.ets",
+      "uiSyntax": "arkts",
+      "renderingMode": "fullColor",
+      "supportDeviceTypes": [
+        "phone",
+        "tablet",
+        "2in1"
+      ],
+      "isDynamic": true,
+      "isDefault": true,
+      "updateEnabled": true,
+      "updateDuration": 1,
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "1*2",
+        "2*2",
+        "2*4"
+      ]
+    },
+    {
+      "name": "widget_countdown",
+      "displayName": "$string:store_widget_countdown_name",
+      "description": "$string:widget_countdown_desc",
+      "src": "./ets/widget/pages/WidgetCard.ets",
+      "uiSyntax": "arkts",
+      "renderingMode": "fullColor",
+      "supportDeviceTypes": [
+        "phone",
+        "tablet",
+        "2in1"
+      ],
+      "isDynamic": true,
+      "isDefault": false,
+      "updateEnabled": true,
+      "updateDuration": 1,
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "1*2",
+        "2*2",
+        "2*4"
+      ]
+    },
+    {
+      "name": "widget_timeline",
+      "displayName": "$string:store_widget_timeline_name",
+      "description": "$string:widget_timeline_desc",
+      "src": "./ets/widget/pages/WidgetCard.ets",
+      "uiSyntax": "arkts",
+      "renderingMode": "fullColor",
+      "supportDeviceTypes": [
+        "phone",
+        "tablet",
+        "2in1"
+      ],
+      "isDynamic": true,
+      "isDefault": false,
+      "updateEnabled": true,
+      "updateDuration": 1,
+      "defaultDimension": "2*4",
+      "supportDimensions": [
+        "1*2",
+        "2*2",
+        "2*4"
+      ]
+    },
+    {
+      "name": "widget_ledger",
+      "displayName": "$string:store_widget_ledger_name",
+      "description": "$string:widget_ledger_desc",
+      "src": "./ets/widget/pages/WidgetCard.ets",
+      "uiSyntax": "arkts",
+      "renderingMode": "fullColor",
+      "supportDeviceTypes": [
+        "phone",
+        "tablet",
+        "2in1"
+      ],
+      "isDynamic": true,
+      "isDefault": false,
+      "updateEnabled": true,
+      "updateDuration": 1,
+      "defaultDimension": "2*4",
+      "supportDimensions": [
+        "1*2",
+        "2*2",
+        "2*4"
+      ]
+    },
+    {
+      "name": "widget_calendar",
+      "displayName": "$string:store_widget_calendar_name",
+      "description": "$string:widget_calendar_desc",
+      "src": "./ets/widget/pages/WidgetCard.ets",
+      "uiSyntax": "arkts",
+      "renderingMode": "fullColor",
+      "supportDeviceTypes": [
+        "phone",
+        "tablet",
+        "2in1"
+      ],
+      "isDynamic": true,
+      "isDefault": false,
+      "updateEnabled": true,
+      "updateDuration": 1,
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "1*2",
+        "2*2",
+        "2*4"
+      ]
+    }
+  ]
+}

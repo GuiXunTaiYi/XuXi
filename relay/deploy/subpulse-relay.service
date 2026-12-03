@@ -1,0 +1,28 @@
+[Unit]
+Description=SubPulse V2 relay
+After=network.target
+
+[Service]
+Type=simple
+User=subpulse-relay
+Group=subpulse-relay
+WorkingDirectory=/opt/subpulse-relay/current
+EnvironmentFile=/etc/subpulse-relay/relay.env
+EnvironmentFile=/etc/subpulse-relay/artifact.env
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node src/main.ts
+Restart=on-failure
+RestartSec=3
+UMask=0077
+StateDirectory=subpulse-relay
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

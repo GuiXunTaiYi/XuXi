@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tokens.schema.json",
+  "title": "SubPulse Design Tokens",
+  "type": "object",
+  "required": ["meta", "color", "shadow", "typography", "radius", "spacing", "layout", "motion", "widget"],
+  "$defs": {
+    "colorSet": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^(#[0-9A-Fa-f]{6}|rgba?\\(.+\\))$" }
+    },
+    "stringMap": { "type": "object", "additionalProperties": { "type": "string" } },
+    "typeStep": {
+      "type": "object",
+      "required": ["size", "lineHeight", "weight", "letterSpacing"],
+      "properties": {
+        "size": { "type": "string" },
+        "lineHeight": { "type": "string" },
+        "weight": { "type": "number" },
+        "letterSpacing": { "type": "string" }
+      }
+    },
+    "widgetSize": {
+      "type": "object",
+      "required": ["width", "height", "radius", "padding"],
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" }, "description": { "type": "string" } }
+    },
+    "color": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "properties": { "light": { "$ref": "#/$defs/colorSet" }, "dark": { "$ref": "#/$defs/colorSet" } }
+    },
+    "shadow": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "properties": { "light": { "$ref": "#/$defs/stringMap" }, "dark": { "$ref": "#/$defs/stringMap" } }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["fontSans", "fontMono", "numericVariant", "scale"],
+      "properties": {
+        "fontSans": { "type": "string" },
+        "fontMono": { "type": "string" },
+        "numericVariant": { "const": "tabular-nums" },
+        "scale": { "type": "object", "additionalProperties": { "$ref": "#/$defs/typeStep" } }
+      }
+    },
+    "radius": { "$ref": "#/$defs/stringMap" },
+    "spacing": { "$ref": "#/$defs/stringMap" },
+    "layout": { "$ref": "#/$defs/stringMap" },
+    "motion": { "$ref": "#/$defs/stringMap" },
+    "widget": {
+      "type": "object",
+      "required": ["compact2x1", "small2x2", "medium2x4"],
+      "additionalProperties": { "$ref": "#/$defs/widgetSize" }
+    }
+  }
+}

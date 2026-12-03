@@ -1,0 +1,8 @@
+.tool-cache/
+.test-state/
+state/
+*.sqlite*
+*.backup
+*.pfx
+*.local.json5
+*.local.json

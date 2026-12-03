@@ -1,0 +1,7 @@
+{
+  "name": "subpulse-relay", "version": "0.2.0", "private": true, "type": "module",
+  "engines": { "node": ">=24" }, "packageManager": "pnpm@10.34.9",
+  "bin": { "relay-cli": "./src/cli.ts" },
+  "scripts": { "relay-cli": "node src/cli.ts", "start": "node src/main.ts", "typecheck": "tsc --noEmit", "test": "vitest run" },
+  "devDependencies": { "@types/node": "26.6.10", "typescript": "7.0.2", "vitest": "5.1.2" }
+}

@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "app_name_store",
+      "value": "续汐"
+    },
+    {
+      "name": "store_widget_name",
+      "value": "续汐 · 总览"
+    },
+    {
+      "name": "store_widget_countdown_name",
+      "value": "续汐 · 倒计时"
+    },
+    {
+      "name": "store_widget_timeline_name",
+      "value": "续汐 · 时间线"
+    },
+    {
+      "name": "store_widget_ledger_name",
+      "value": "续汐 · 账本"
+    },
+    {
+      "name": "store_widget_calendar_name",
+      "value": "续汐 · 日历"
+    }
+  ]
+}

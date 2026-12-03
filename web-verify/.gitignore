@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.turbo/
+.DS_Store
+Thumbs.db
+*.local
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.claude/launch.json

@@ -1,0 +1,51 @@
+{
+  "apiType": "stageMode",
+  "buildOption": {
+    "arkOptions": {
+      "buildProfileFields": { "STORE_OFFLINE": false }
+    }
+  },
+  "buildOptionSet": [
+    {
+      "name": "release",
+      "arkOptions": {
+        "obfuscation": {
+          "ruleOptions": {
+            "enable": true,
+            "files": [
+              "./obfuscation-rules.txt"
+            ]
+          }
+        }
+      }
+    },
+  ],
+  "targets": [
+    {
+      "name": "default",
+      "config": {
+        "buildOption": {
+          "resOptions": {
+            "ignoreResourcePattern": ["**/xuxi.json", "**/form_config_store.json"]
+          }
+        }
+      }
+    },
+    {
+      "name": "store",
+      "config": {
+        "buildOption": {
+          "arkOptions": {
+            "buildProfileFields": { "STORE_OFFLINE": true }
+          },
+          "resOptions": {
+            "ignoreResourcePattern": ["**/form_config.json"]
+          }
+        }
+      }
+    },
+    {
+      "name": "ohosTest",
+    }
+  ]
+}

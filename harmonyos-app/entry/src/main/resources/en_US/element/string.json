@@ -1,0 +1,32 @@
+{
+    "string":  [
+                   {
+                       "value":  "Subscription ledger and renewal reminders",
+                       "name":  "module_desc"
+                   },
+                   {
+                       "value":  "Subscription ledger and renewal reminders",
+                       "name":  "EntryAbility_desc"
+                   },
+                   {
+                       "value":  "SubPulse",
+                       "name":  "EntryAbility_label"
+                   },
+                   {
+                       "value":  "Upcoming charges and renewal decisions",
+                       "name":  "EntryFormAbility_desc"
+                   },
+                   {
+                       "value":  "SubPulse Subscriptions",
+                       "name":  "EntryFormAbility_label"
+                   },
+                   {
+                       "value":  "Upcoming charges and renewal decisions",
+                       "name":  "widget_desc"
+                   },
+                   {
+                       "value":  "SubPulse Subscriptions",
+                       "name":  "widget_display_name"
+                   }
+               ]
+}

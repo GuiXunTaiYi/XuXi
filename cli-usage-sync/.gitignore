@@ -1,0 +1,8 @@
+/.test-state/
+/node_modules/
+sync.sqlite*
+*.sqlite.bak
+*.backup
+*.pfx
+*.local.json5
+*.local.json

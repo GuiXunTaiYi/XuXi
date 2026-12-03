@@ -1,0 +1,10 @@
+.tool-cache/
+.test-state/
+state/
+*.sqlite*
+relay.env
+bootstrap-admin.json
+*.pfx
+*.local.json5
+*.local.json
+*.backup

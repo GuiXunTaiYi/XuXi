@@ -1,0 +1,10 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "SubPulse HarmonyOS native entry module.",
+  "main": "",
+  "author": "SubPulse Contributors",
+  "license": "MIT",
+  "dependencies": {}
+}
+

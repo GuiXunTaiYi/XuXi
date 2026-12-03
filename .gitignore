@@ -1,0 +1,52 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# HarmonyOS / DevEco build outputs
+.hvigor/
+oh_modules/
+.cxx/
+build/
+**/build/
+**/oh_modules/
+**/.test/
+**/.test-state/
+**/.tool-cache/
+local.properties
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+*.p12
+*.cer
+*.csr
+*.p7b
+*.key
+*.pem
+*.pfx
+*.local.json5
+*.local.json
+relay.env
+bootstrap-admin.json
+sync.sqlite*
+*.sqlite.bak
+*.backup
+
+# Release snapshots and their sibling manifests
+/out-public*/
+/out-public*.manifest.json
+/dist-public*/
+/dist-public*.manifest.json
+/.subpulse-stage-*/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+@import './tokens.generated.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Tailwind utilities read the generated --sp-* tokens; no raw hex values live in components. */
+@theme inline {
+  --color-canvas: var(--sp-bg-canvas);
+  --color-surface: var(--sp-bg-surface);
+  --color-subtle: var(--sp-bg-subtle);
+  --color-elevated: var(--sp-bg-elevated);
+  --color-line: var(--sp-border-default);
+  --color-line-strong: var(--sp-border-strong);
+  --color-fg: var(--sp-text-primary);
+  --color-fg-2: var(--sp-text-secondary);
+  --color-fg-3: var(--sp-text-muted);
+  --color-accent: var(--sp-accent-primary);
+  --color-on-accent: var(--sp-accent-on-primary);
+  --color-pos: var(--sp-status-positive);
+  --color-pos-bg: var(--sp-status-positive-bg);
+  --color-warn: var(--sp-status-warning);
+  --color-warn-bg: var(--sp-status-warning-bg);
+  --color-danger: var(--sp-status-danger);
+  --color-danger-bg: var(--sp-status-danger-bg);
+  --color-info: var(--sp-status-info);
+  --color-info-bg: var(--sp-status-info-bg);
+  --color-overlay: var(--sp-overlay);
+  --color-ring: var(--sp-focus-ring);
+  --color-device: var(--sp-device-frame);
+  --color-backdrop: var(--sp-desktop-backdrop);
+
+  --font-sans: var(--sp-font-sans);
+  --font-mono: var(--sp-font-mono);
+
+  --text-display: var(--sp-type-display-size);
+  --text-display--line-height: var(--sp-type-display-line-height);
+  --text-display--font-weight: var(--sp-type-display-weight);
+  --text-display--letter-spacing: var(--sp-type-display-tracking);
+  --text-title: var(--sp-type-title-size);
+  --text-title--line-height: var(--sp-type-title-line-height);
+  --text-title--font-weight: var(--sp-type-title-weight);
+  --text-title--letter-spacing: var(--sp-type-title-tracking);
+  --text-card: var(--sp-type-card-title-size);
+  --text-card--line-height: var(--sp-type-card-title-line-height);
+  --text-card--font-weight: var(--sp-type-card-title-weight);
+  --text-card--letter-spacing: var(--sp-type-card-title-tracking);
+  --text-body: var(--sp-type-body-size);
+  --text-body--line-height: var(--sp-type-body-line-height);
+  --text-caption: var(--sp-type-caption-size);
+  --text-caption--line-height: var(--sp-type-caption-line-height);
+  --text-caption--font-weight: var(--sp-type-caption-weight);
+  --text-micro: var(--sp-type-micro-size);
+  --text-micro--line-height: var(--sp-type-micro-line-height);
+  --text-micro--font-weight: var(--sp-type-micro-weight);
+  --text-micro--letter-spacing: var(--sp-type-micro-tracking);
+
+  --radius-sm: var(--sp-radius-sm);
+  --radius-md: var(--sp-radius-md);
+  --radius-lg: var(--sp-radius-lg);
+  --radius-xl: var(--sp-radius-xl);
+  --radius-device: var(--sp-radius-device);
+
+  --shadow-card: var(--sp-shadow-card);
+  --shadow-sheet: var(--sp-shadow-sheet);
+  --shadow-device: var(--sp-shadow-device);
+  --shadow-widget: var(--sp-shadow-widget);
+
+  --spacing-page: var(--sp-space-page-x);
+  --spacing-card: var(--sp-space-card-pad);
+  --spacing-section: var(--sp-space-section-gap);
+  --spacing-item: var(--sp-space-item-gap);
+  --spacing-tabbar: var(--sp-layout-tab-bar-height);
+
+  --ease-sp: var(--sp-motion-easing);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--sp-bg-canvas);
+    color: var(--sp-text-primary);
+    font-family: var(--sp-font-sans);
+    font-size: var(--sp-type-body-size);
+    line-height: var(--sp-type-body-line-height);
+    /* Every number in the product is tabular. */
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--sp-focus-ring);
+    outline-offset: 2px;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+  }
+  [data-theme='dark'] input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+  }
+  /* Hairline between rows that starts at the text column (iOS-style inset list). */
+  .inset-divide > * + * {
+    position: relative;
+  }
+  .inset-divide > * + *::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--inset, 16px);
+    right: 0;
+    height: 1px;
+    background: var(--sp-border-default);
+    pointer-events: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sp-border-strong) transparent;
+  }
+}
+
+@keyframes sp-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes sp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sp-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-sheet-in {
+  animation: sp-sheet-in var(--sp-motion-base) var(--sp-motion-easing);
+}
+.animate-fade-in {
+  animation: sp-fade-in var(--sp-motion-base) var(--sp-motion-easing);
+}
+.animate-toast-in {
+  animation: sp-toast-in var(--sp-motion-base) var(--sp-motion-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-in,
+  .animate-fade-in,
+  .animate-toast-in {
+    animation: none;
+  }
+}
+
+/* ---------- Page-header season art (components/HeaderArt.tsx) ----------
+ * A watercolor wash on the right of the header, feathered into the page in two
+ * directions so it never shows an edge. Colours come from the season tokens.
+ */
+.season-art {
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 100%), radial-gradient(120% 90% at 85% 45%, #000 45%, transparent 80%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, #000 35%, transparent 100%), radial-gradient(120% 90% at 85% 45%, #000 45%, transparent 80%);
+  mask-composite: intersect;
+}
+.season-wash {
+  background:
+    radial-gradient(40% 62% at var(--wa, 76% 42%), var(--season-a), transparent 70%),
+    radial-gradient(32% 52% at var(--wb, 58% 72%), var(--season-b), transparent 70%),
+    radial-gradient(26% 42% at var(--wc, 92% 22%), var(--season-c), transparent 70%);
+}
+/* Fine paper grain: fractal noise, multiplied in light, screened (fainter) in dark. */
+.season-grain {
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+}
+[data-theme='dark'] .season-grain {
+  opacity: 0.08;
+  mix-blend-mode: screen;
+}
