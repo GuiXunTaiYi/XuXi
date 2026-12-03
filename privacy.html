@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>续汐（单机离线版）隐私声明</title>
+  <style>:root {
+  color-scheme: light dark;
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e7e5e4;
+  --accent: #d95f2c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --surface: #1e1e1c;
+    --text: #f5f5f4;
+    --muted: #a8a29e;
+    --border: #2e2d2a;
+    --accent: #f07b49;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 24px;
+}
+h1 { margin: 0 0 6px; font-size: 24px; }
+.meta { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+h2 { margin: 22px 0 8px; font-size: 17px; }
+p { margin: 0 0 10px; color: var(--text); font-size: 15px; }
+nav { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }</style>
+</head>
+<body>
+  <main>
+    <h1>续汐（单机离线版）隐私声明</h1>
+    <p class="meta">适用应用：续汐（com.xuxi.app） · 政策版本：2026-12-03 · 生效日期：2026-12-03</p>
+
+    <h2>1. 离线运行</h2>
+    <p>续汐（单机离线版）不申请 <code>ohos.permission.INTERNET</code> 网络权限，不连接任何服务器。应用不要求注册或登录，不包含任何广告、第三方统计分析 SDK 或使用追踪，不会收集、存储于云端或上传您的账本及其他个人信息。</p>
+
+    <h2>2. 本机存储</h2>
+    <p>应用仅在您的设备沙箱内使用 SQLite、Preferences 和本地文件，保存您主动录入的订阅记录、价格版本、手动参考汇率、实付记录、自定义图标、桌面卡片配置及快照、外观主题和已同意的政策版本。桌面卡片由本机系统展示，可能在桌面上显示订阅名称、金额或日期。</p>
+
+    <h2>3. 可选系统功能与权限</h2>
+    <p>当您主动启用系统日历提醒时，应用按需申请 <code>READ_CALENDAR</code> 和 <code>WRITE_CALENDAR</code> 权限，仅用于查询和维护本应用在您本地日历中创建的订阅提醒日程。<code>PUBLISH_AGENT_REMINDER</code> 用于检查并撤销旧版留下的本应用代理提醒，当前续费提醒由系统日历排程。<code>VIBRATE</code> 用于启用触感反馈后的本地振动。拒绝权限或系统功能不可用时，相关系统提醒或触感反馈可能不可用，您仍可正常使用本机账本和应用内提醒。</p>
+
+    <h2>4. 主动导出与恢复</h2>
+    <p>您可以通过系统文件选择器自行保存 JSON 账本备份和 .ics 日历文件，也可选择 JSON 文件恢复。导出文件包含相应账本或日历内容，文件的保存位置及后续处理完全由您自主决定。</p>
+
+    <h2>5. 管理与删除</h2>
+    <p>您可以在应用内随时修改记录、关闭系统功能，或通过「设置 → 重置与清空」清空订阅、价格版本、汇率、实付及其附属记录和自定义图标（应用内清空会保留外观设置与合规同意状态）。在系统应用设置中清除应用数据或卸载应用，可彻底移除应用沙箱内的全部数据与同意状态。已导出的备份文件或手动导入其他日历的事件，请在对应位置自行删除。</p>
+
+    <h2>6. 声明更新</h2>
+    <p>政策版本更新后，应用会在下次启动时重新向您展示隐私声明和用户协议，由您自主选择是否同意。</p>
+
+    <h2>7. 开发者与联系渠道</h2>
+    <p>开发者：GuiXunTaiYi。如对本隐私声明或数据保护有任何疑问、建议或反馈，请通过开源项目反馈页联系：<a href="https://github.com/GuiXunTaiYi/XuXi/issues">https://github.com/GuiXunTaiYi/XuXi/issues</a>。</p>
+
+    <nav>
+      <a href="./index.html">概览</a> ·
+      <a href="./agreement.html">用户协议</a> ·
+      <a href="https://github.com/GuiXunTaiYi/XuXi">开源仓库</a>
+    </nav>
+  </main>
+</body>
+</html>
