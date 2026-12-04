@@ -1,4 +1,5 @@
 import { EDITION_NAME, STORE_OFFLINE } from '../core/edition';
+import { LegalDocumentId, offlineLegalDocument } from '../core/legalConsent';
 import { OfflineFxSettings } from '../components/OfflineFxSettings';
 import {
   WIDGET_GRID_GAP, widgetGridHeight, widgetGridY, widgetPreviewScale, widgetPreviewSize, widgetPreviewStyles
@@ -320,6 +321,7 @@ export struct Settings {
   restore: () => void = () => {};
   calendar: () => void = () => {};
   clearAll: () => void = () => {};
+  openLegalDocument: (document: LegalDocumentId) => void = () => {};
 
   aboutToAppear(): void {
     this.relay = this.value.relayEndpoint;
@@ -1327,8 +1329,9 @@ export struct Settings {
         Row({ space: 12 }) {
           IconTile({ symbol: $r('sys.symbol.trash'), tone: 'danger', tileSize: 32, palette: this.palette })
           Column({ space: 2 }) {
-            Text('清空全部订阅').fontSize(body.size).fontColor(this.palette.statusDanger)
-            Text('删除本机账本中的订阅、价格版本和汇率等数据').fontSize(caption.size).fontColor(this.palette.textMuted)
+            Text('清空本机账本记录').fontSize(body.size).fontColor(this.palette.statusDanger)
+            Text('删除订阅、价格版本、汇率、实付及其附属记录和自定义图标')
+              .fontSize(caption.size).fontColor(this.palette.textMuted)
           }.layoutWeight(1).alignItems(HorizontalAlign.Start)
           SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(14).fontColor([this.palette.textMuted])
         }
@@ -1341,12 +1344,21 @@ export struct Settings {
       .clip(true)
       .shadow(cardShadow(this.palette))
 
-      Text('无法撤销，建议先在「设置 → 数据」导出 JSON 备份。')
+      Text((STORE_OFFLINE ? '保留外观与合规同意状态。' : '保留外观。') +
+        '此操作无法撤销，建议先在「设置 → 数据」导出 JSON 备份。')
         .fontSize(micro.size).lineHeight(16).fontColor(this.palette.textMuted).padding({ left: 4, right: 4 })
     }.width('100%').alignItems(HorizontalAlign.Start)
   }
 
   /* ---------- Main One-Screen Settings Index (1:1 Claude f3837a1) ---------- */
+
+  @Builder
+  legalLink(document: LegalDocumentId) {
+    Button(`《${offlineLegalDocument(document).title}》`, { type: ButtonType.Normal })
+      .width('100%').constraintSize({ minHeight: 44, maxWidth: 280 }).fontSize(body.size)
+      .fontColor(this.palette.accentPrimary).backgroundColor(this.palette.bgSubtle)
+      .borderRadius(Radius.md).onClick(() => this.openLegalDocument(document))
+  }
 
   @Builder
   mainSettingsList() {
@@ -1655,7 +1667,7 @@ export struct Settings {
             IconTile({ symbol: $r('sys.symbol.trash'), tone: 'neutral', tileSize: 32, palette: this.palette })
             Column({ space: 2 }) {
               Text('重置与清空').fontSize(body.size).fontColor(this.palette.textPrimary)
-              Text('删除本机全部订阅与本地账本数据').fontSize(caption.size).fontColor(this.palette.textMuted)
+              Text('清空本机账本记录').fontSize(caption.size).fontColor(this.palette.textMuted)
             }.layoutWeight(1).alignItems(HorizontalAlign.Start)
             SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(14).fontColor([this.palette.textMuted])
           }
@@ -1677,12 +1689,17 @@ export struct Settings {
           if (STORE_OFFLINE) {
             Text('关于与离线隐私').fontSize(micro.size).fontColor(this.palette.textMuted)
           }
-          Text(STORE_OFFLINE ? '续汐（单机离线版）' : 'SubPulse 0.1')
+          Text(STORE_OFFLINE ? `${EDITION_NAME}（单机离线版）v1.0.0` : `${EDITION_NAME} 1.0.0`)
             .fontSize(caption.size).fontWeight(FontWeight.Medium).fontColor(this.palette.textSecondary)
-          Text(STORE_OFFLINE ? '本应用不申请网络权限，不连接任何服务器，不收集或上传任何个人信息；所有订阅、汇率、自定义图标与备份均仅保存在您的设备本地。' :
+          Text(STORE_OFFLINE ? '账本在本机处理，应用不申请网络权限或连接服务器。' :
             '数据只保存在本机，离线可用。「预计扣款」由订阅推算。')
             .fontSize(micro.size).lineHeight(16).fontColor(this.palette.textMuted).textAlign(TextAlign.Center)
             .constraintSize({ maxWidth: 280 })
+          if (STORE_OFFLINE) {
+            this.legalLink('privacy')
+            this.legalLink('agreement')
+            this.legalLink('licenses')
+          }
         }.width('100%').alignItems(HorizontalAlign.Center).padding({ top: 10, bottom: 16 })
       }.width('100%')
     }.width('100%').alignItems(HorizontalAlign.Start)

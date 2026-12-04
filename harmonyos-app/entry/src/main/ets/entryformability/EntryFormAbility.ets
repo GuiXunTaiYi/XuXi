@@ -1,10 +1,12 @@
 import { sanitizeLayouts } from '../core/layouts';
 import { EDITION_NAME, STORE_OFFLINE } from '../core/edition';
+import { hasAcceptedOfflinePrivacy } from '../core/legalConsent';
 import { formBindingData, FormExtensionAbility, formInfo, formProvider } from '@kit.FormKit';
 import { Configuration, ConfigurationConstant, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import {
-  Ledger, LedgerStore, RelayToken, SnapshotRow, clearRelayTokenSync, readRelayTokenSync, readWidgetCacheSync
+  Ledger, LedgerStore, RelayToken, SnapshotRow, clearRelayTokenSync, readLegalConsentSync, readRelayTokenSync,
+  readWidgetCacheSync
 } from '../data/Store';
 import { RelayConnectionState, RelayWeekly, relayConnectionQuotas, relayUtcMs } from '../core/relayParse';
 import { rollForwardSubscription } from '../core/terms';
@@ -31,6 +33,10 @@ export default class EntryFormAbility extends FormExtensionAbility {
     return this.context.config.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK ? 'dark' : 'light';
   }
 
+  private canAccessLedger(): boolean {
+    return !STORE_OFFLINE || hasAcceptedOfflinePrivacy(readLegalConsentSync(this.context), STORE_OFFLINE);
+  }
+
   onAddForm(want: Want): formBindingData.FormBindingData {
     const id = want.parameters?.[formInfo.FormParam.IDENTITY_KEY];
     const size = want.parameters?.[formInfo.FormParam.DIMENSION_KEY];
@@ -38,6 +44,10 @@ export default class EntryFormAbility extends FormExtensionAbility {
     const formName = typeof rawName === 'string' && isKnownFormName(rawName) ? rawName : 'widget';
     const dimension = typeof size === 'number' ? size : formInfo.FormDimension.Dimension_2_2;
     const systemMode = this.systemTheme();
+    if (!this.canAccessLedger()) {
+      return widgetBinding(null, systemMode, styleForFormName(formName, 'summary'), dimension,
+        `请先打开 ${EDITION_NAME} 查看协议`);
+    }
     const frame = typeof id === 'string' ? new LedgerStore(this.context).readWidgetFrameSync(id) : null;
     const config = frame?.config ?? frame?.scoped?.config;
     const style = config?.style ?? styleForFormName(formName, 'summary');
@@ -54,6 +64,7 @@ export default class EntryFormAbility extends FormExtensionAbility {
   }
 
   onRemoveForm(formId: string): void {
+    if (!this.canAccessLedger()) return;
     const removal: Promise<void> = this.pending.then(async () => {
       const store = new LedgerStore(this.context);
       try {
@@ -107,7 +118,7 @@ export default class EntryFormAbility extends FormExtensionAbility {
     force: boolean = false, hasFirstFrame: boolean = false): void {
     if (!adding && this.removing.has(id)) return;
     this.pending = this.pending.then(async () => {
-      if (this.removing.has(id)) return;
+      if (this.removing.has(id) || !this.canAccessLedger()) return;
       const store = new LedgerStore(this.context);
       try {
         if (adding) await store.activateWidgetForm(id);

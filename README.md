@@ -1,6 +1,12 @@
-# SubPulse
+# SubPulse (XuXi)
 
 SubPulse tracks subscriptions, billing dates, and observed desktop AI tool usage.
+
+## Demo
+
+https://github.com/GuiXunTaiYi/XuXi/releases/download/v1.0.0/xuxi-promo-landscape-16x9.mp4
+
+> Portrait 9:16 promo video is also available on the [v1.0.0 release page](https://github.com/GuiXunTaiYi/XuXi/releases/tag/v1.0.0).
 
 | Directory | Contents |
 | --- | --- |

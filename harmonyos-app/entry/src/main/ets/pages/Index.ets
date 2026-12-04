@@ -1,11 +1,12 @@
 import { subscriptionIconFile } from '../core/customIcon';
 import { EDITION_NAME, STORE_OFFLINE } from '../core/edition';
+import { LegalDocumentId, OFFLINE_POLICY_VERSION, hasAcceptedOfflinePrivacy } from '../core/legalConsent';
 import { customIconExists, customIconUri } from '../platform/CustomIconFiles';
 import { TOP_BLUR_BAND, topBlurStops } from '../core/immersiveChrome';
 import { Layouts, sanitizeLayouts } from '../core/layouts';
 import { common } from '@kit.AbilityKit';
 import { LedgerController, LedgerAction, RELAY_SYNC_SKIP } from '../data/LedgerController';
-import { Ledger, WidgetLayout, WidgetStyle, freshLedger } from '../data/Store';
+import { Ledger, WidgetLayout, WidgetStyle, freshLedger, readLegalConsentSync, writeLegalConsentSync } from '../data/Store';
 import { BackupImport, isRestrictedDirectOpenUrl, parseBackup, safeActionUrl, serializeBackup } from '../core/backup';
 import { buildIcsCalendar } from '../core/calendar';
 import {
@@ -53,6 +54,7 @@ import { pickBackup, saveDocument } from '../platform/LocalFiles';
 import { DARK, Layout, LIGHT, Palette, Radius, Spacing, ThemeMode, body, caption, paletteFor } from '../theme/Tokens';
 import { action, fmtDateShort, fmtRelativeDays, fmtSoon, NoticeBox, TypographyModifier } from '../components/Ui';
 import { FloatingTabBar } from '../components/FloatingTabBar';
+import { LegalModal } from '../components/LegalModal';
 import { AnnouncementPopupOverlay, ReminderPopupCardModel, ReminderPopupOverlay, UsageGuideOverlay } from '../components/PopupModal';
 import {
   EditDraft, makeDraft, SubscriptionEdit, SubscriptionEditor, TemplatePickerSheet
@@ -93,6 +95,10 @@ struct Index {
   @State asOf: number = INIT_NOW;
   @State ready: boolean = false;
   @State readFailure: boolean = false;
+  @State legalConsentRequired: boolean = STORE_OFFLINE;
+  @State legalDocument: LegalDocumentId | '' = '';
+  @State legalError: string = '';
+  @State legalExiting: boolean = false;
   @State notice: string = '';
   @State noticeError: boolean = false;
   @State reminderSync: NativeSyncStatus = emptyNativeSyncStatus();
@@ -174,7 +180,42 @@ struct Index {
     this.alive = true;
     this.context = this.getUIContext().getHostContext() as common.UIAbilityContext;
     this.onThemeInputsChanged();
-    this.controller = new LedgerController(this.context, (value, snapshot, reminders, relayState) => {
+    if (STORE_OFFLINE) {
+      this.legalConsentRequired = !hasAcceptedOfflinePrivacy(readLegalConsentSync(this.context), STORE_OFFLINE);
+      if (this.legalConsentRequired) return;
+    }
+    this.startLedger(this.context);
+  }
+
+  private acceptLegalConsent(): void {
+    const context = this.context;
+    if (!context || !this.legalConsentRequired || this.legalExiting) return;
+    try {
+      writeLegalConsentSync(context, OFFLINE_POLICY_VERSION);
+    } catch (_) {
+      this.legalError = '无法保存同意状态，请重试。';
+      return;
+    }
+    this.legalError = '';
+    this.legalConsentRequired = false;
+    this.startLedger(context);
+  }
+
+  private async declineLegalConsent(): Promise<void> {
+    const context = this.context;
+    if (!context || !this.legalConsentRequired || this.legalExiting) return;
+    this.legalExiting = true;
+    this.legalError = '';
+    try {
+      await context.terminateSelf();
+    } catch (_) {
+      this.legalError = '无法退出，请重试。';
+      this.legalExiting = false;
+    }
+  }
+
+  private startLedger(context: common.UIAbilityContext): void {
+    this.controller = new LedgerController(context, (value, snapshot, reminders, relayState) => {
       if (!this.alive) return;
       if (this.reminderSync !== reminders) this.reminderSync = reminders;
       const ledgerChanged = value !== this.publishedLedger || snapshot !== this.publishedSnapshot;
@@ -234,7 +275,7 @@ struct Index {
   onPageShow(): void {
     setHapticsForeground(true);
     this.syncWindowProps();
-    this.startRefreshTimer();
+    if (!this.legalConsentRequired) this.startRefreshTimer();
   }
 
   onPageHide(): void {
@@ -752,6 +793,7 @@ struct Index {
 
   /** Coming back to the app: refreshes plan limits when the last attempt is over a minute old. */
   private foreground(): void {
+    if (this.legalConsentRequired) return;
     this.refreshWidgetCount();
     this.refreshNow(60_000, true);
   }
@@ -1055,8 +1097,9 @@ struct Index {
   private confirmClearAll(): void {
     hapticWarn();
     this.getUIContext().showAlertDialog({
-      title: '清空全部订阅？',
-      message: '将删除本机上的全部账本数据（包括订阅、价格版本和汇率），无法撤销。建议先导出备份。',
+      title: '清空本机账本记录？',
+      message: '将删除本机的订阅、价格版本、汇率、实付及其附属记录和自定义图标，保留外观' +
+        (STORE_OFFLINE ? '与合规同意状态' : '') + '。此操作无法撤销，建议先导出备份。',
       primaryButton: { value: '取消', action: () => {} },
       secondaryButton: {
         value: '清空',
@@ -1069,7 +1112,7 @@ struct Index {
             draft.book.fxRates = [];
             draft.book.payments = [];
             draft.claims = [];
-          }, '已清空全部数据');
+          }, '已清空本机账本记录');
         }
       }
     });
@@ -1360,6 +1403,14 @@ struct Index {
   }
 
   onBackPress(): boolean {
+    if (this.legalDocument !== '') {
+      this.legalDocument = '';
+      return true;
+    }
+    if (this.legalConsentRequired) {
+      this.declineLegalConsent();
+      return true;
+    }
     if (this.usageGuide !== null) {
       this.closeUsageGuide();
       return true;
@@ -1678,7 +1729,8 @@ struct Index {
               backup: () => { this.exportFile(false); },
               calendar: () => { this.exportFile(true); },
               restore: () => { this.chooseBackup(); },
-              clearAll: () => this.confirmClearAll()
+              clearAll: () => this.confirmClearAll(),
+              openLegalDocument: (document: LegalDocumentId) => { this.legalDocument = document; }
             })
           }
           .width('100%')
@@ -1741,7 +1793,7 @@ struct Index {
         .backgroundColor(this.derivedPalette.bgCanvas)
         .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
 
-      if (!this.ready) {
+      if (!this.legalConsentRequired && !this.ready) {
         Column({ space: Spacing.itemGap }) {
           Text(this.readFailure ? '无法读取本地账本' : '正在读取账本…')
             .attributeModifier(new TypographyModifier(body, this.derivedPalette.textPrimary))
@@ -1750,7 +1802,7 @@ struct Index {
             action('重试读取', this.derivedPalette, () => this.foreground(), true)
           }
         }.width('100%').height('100%').padding({ top: this.topAvoidVp() + 64 }).alignItems(HorizontalAlign.Center)
-      } else {
+      } else if (this.ready) {
         // Recreate the native tab host when its pane count changes. The saved page
         // key selects the matching index when the new controller attaches.
         ForEach([this.showUsageTab], (usageEnabled: boolean) => {
@@ -1818,7 +1870,19 @@ struct Index {
       }
 
       // In-App Reminder / Announcement Overlays (Claude 48a61f0 Popups + Template Previews)
-      if (this.usageGuide !== null) {
+      if (this.legalConsentRequired || this.legalDocument !== '') {
+        LegalModal({
+          palette: this.derivedPalette,
+          document: this.legalDocument,
+          firstLaunch: this.legalConsentRequired,
+          error: this.legalError,
+          exiting: this.legalExiting,
+          onRead: (document: LegalDocumentId) => { this.legalDocument = document; },
+          onAgree: () => this.acceptLegalConsent(),
+          onDecline: () => { this.declineLegalConsent(); },
+          onBack: () => { this.legalDocument = ''; }
+        })
+      } else if (this.usageGuide !== null) {
         UsageGuideOverlay({
           palette: this.derivedPalette,
           dismissLabel: this.usageGuide === 'toggle' ? '暂不开启' : '关闭',

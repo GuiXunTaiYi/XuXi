@@ -2602,10 +2602,11 @@ await checkAsync('icon replacement, cancellation, deletion and startup collect o
   }
 });
 
-check('Recorded payments stay out of the UI and round-trip through legacy backups', () => {
+check('Recorded payments have no dedicated UI and round-trip through legacy backups', () => {
   const source = (file) => readFileSync(resolve(app, 'entry/src/main/ets', file + '.ets'), 'utf8');
   for (const page of ['SubscriptionDetail', 'Index', 'Today', 'Settings']) {
-    assert.doesNotMatch(source('pages/' + page), /实付/, page);
+    const withoutClearDataCopy = source('pages/' + page).replace('汇率、实付及其附属记录和自定义图标', '');
+    assert.doesNotMatch(withoutClearDataCopy, /实付/, page);
   }
   assert.doesNotMatch(source('pages/SubscriptionDetail'), /UnconfirmedCharge|PaymentEvent/);
   assert.doesNotMatch(source('pages/Index'), /editPayment|savePayment|paymentDraft|PaymentEditor/);
@@ -2972,6 +2973,39 @@ await checkAsync('Resetting manual FX restores reference conversion and preserve
   assert.equal(resolvedFxRate(book.fxRates, 'CHF', 'CNY', '2026-11-25', true), null);
   resetManualFxRates(book);
   assert.deepEqual(book, untouched);
+});
+
+const {
+  OFFLINE_POLICY_VERSION, needsOfflinePrivacyConsent, hasAcceptedOfflinePrivacy, offlineLegalDocument
+} = await import('../entry/src/main/ets/core/legalConsent.ets');
+
+check('Store privacy gate requires the exact current policy version', () => {
+  assert.equal(OFFLINE_POLICY_VERSION, '2026-12-03');
+  for (const version of ['', '2026-12-02', '2026-12-04', ` ${OFFLINE_POLICY_VERSION}`]) {
+    assert.equal(needsOfflinePrivacyConsent(version, true), true);
+    assert.equal(hasAcceptedOfflinePrivacy(version, true), false);
+  }
+  assert.equal(needsOfflinePrivacyConsent(OFFLINE_POLICY_VERSION, true), false);
+  assert.equal(hasAcceptedOfflinePrivacy(OFFLINE_POLICY_VERSION, true), true);
+});
+
+check('Default product bypasses the offline privacy gate for every consent state', () => {
+  for (const version of ['', 'outdated', OFFLINE_POLICY_VERSION]) {
+    assert.equal(needsOfflinePrivacyConsent(version, false), false);
+    assert.equal(hasAcceptedOfflinePrivacy(version, false), true);
+  }
+});
+
+check('Offline legal reader supplies all three local documents', () => {
+  const agreement = offlineLegalDocument('agreement');
+  const privacy = offlineLegalDocument('privacy');
+  const licenses = offlineLegalDocument('licenses');
+  assert.equal(agreement.title, '用户协议');
+  assert.equal(privacy.title, '隐私声明');
+  assert.equal(licenses.title, '第三方开源许可说明');
+  assert.ok(agreement.sections.some(({ body }) => body.includes('预计扣款')));
+  assert.ok(privacy.sections.some(({ body }) => body.includes('ohos.permission.INTERNET')));
+  assert.ok(licenses.sections.some(({ body }) => body.includes('Copyright (c) 2023 LobeHub')));
 });
 
 process.stdout.write(`\n${vectorCount}/${expected} billing vectors and ${regressionCount} additional regression checks passed.\n`);

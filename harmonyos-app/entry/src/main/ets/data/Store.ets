@@ -21,6 +21,26 @@ const WIDGET_CACHE_PREFS = 'subpulse_widget_cache';
 const WIDGET_CACHE_KEY = 'snapshot_row_v1';
 const RELAY_PRIVATE_PREFS = 'subpulse_relay_private';
 const RELAY_BEARER_KEY = 'bearer_v1';
+const LEGAL_CONSENT_PREFS = 'xuxi_legal_consent';
+const LEGAL_CONSENT_KEY = 'accepted_policy_version_v1';
+
+export function readLegalConsentSync(context: Context): string {
+  try {
+    // The card extension runs in a separate process and needs the committed version.
+    preferences.removePreferencesFromCacheSync(context, { name: LEGAL_CONSENT_PREFS });
+    const pref = preferences.getPreferencesSync(context, { name: LEGAL_CONSENT_PREFS });
+    const version = pref.getSync(LEGAL_CONSENT_KEY, '');
+    return typeof version === 'string' ? version : '';
+  } catch (_) {
+    return '';
+  }
+}
+
+export function writeLegalConsentSync(context: Context, version: string): void {
+  const pref = preferences.getPreferencesSync(context, { name: LEGAL_CONSENT_PREFS });
+  pref.putSync(LEGAL_CONSENT_KEY, version);
+  pref.flushSync();
+}
 
 export interface RelayToken {
   connectionId: string;

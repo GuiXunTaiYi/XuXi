@@ -21,6 +21,7 @@ const offlineStore: HvigorPlugin = {
       const cards = form?.metadata?.find((item) => item.name === 'ohos.extension.form');
       if (!entry || !form || !cards) throw new Error('Missing entry or form metadata for the store target');
 
+      manifest.module.deviceTypes = ['phone'];
       manifest.module.requestPermissions = manifest.module.requestPermissions?.filter(
         (permission) => permission.name !== 'ohos.permission.INTERNET');
       entry.label = '$string:app_name_store';

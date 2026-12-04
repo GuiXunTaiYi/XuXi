@@ -7,11 +7,7 @@
       "src": "./ets/widget/pages/WidgetCard.ets",
       "uiSyntax": "arkts",
       "renderingMode": "fullColor",
-      "supportDeviceTypes": [
-        "phone",
-        "tablet",
-        "2in1"
-      ],
+      "supportDeviceTypes": ["phone"],
       "isDynamic": true,
       "isDefault": true,
       "updateEnabled": true,
@@ -30,11 +26,7 @@
       "src": "./ets/widget/pages/WidgetCard.ets",
       "uiSyntax": "arkts",
       "renderingMode": "fullColor",
-      "supportDeviceTypes": [
-        "phone",
-        "tablet",
-        "2in1"
-      ],
+      "supportDeviceTypes": ["phone"],
       "isDynamic": true,
       "isDefault": false,
       "updateEnabled": true,
@@ -53,11 +45,7 @@
       "src": "./ets/widget/pages/WidgetCard.ets",
       "uiSyntax": "arkts",
       "renderingMode": "fullColor",
-      "supportDeviceTypes": [
-        "phone",
-        "tablet",
-        "2in1"
-      ],
+      "supportDeviceTypes": ["phone"],
       "isDynamic": true,
       "isDefault": false,
       "updateEnabled": true,
@@ -76,11 +64,7 @@
       "src": "./ets/widget/pages/WidgetCard.ets",
       "uiSyntax": "arkts",
       "renderingMode": "fullColor",
-      "supportDeviceTypes": [
-        "phone",
-        "tablet",
-        "2in1"
-      ],
+      "supportDeviceTypes": ["phone"],
       "isDynamic": true,
       "isDefault": false,
       "updateEnabled": true,
@@ -99,11 +83,7 @@
       "src": "./ets/widget/pages/WidgetCard.ets",
       "uiSyntax": "arkts",
       "renderingMode": "fullColor",
-      "supportDeviceTypes": [
-        "phone",
-        "tablet",
-        "2in1"
-      ],
+      "supportDeviceTypes": ["phone"],
       "isDynamic": true,
       "isDefault": false,
       "updateEnabled": true,
